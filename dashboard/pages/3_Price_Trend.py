@@ -100,8 +100,8 @@ with st.sidebar:
 
     st.markdown("<hr style='border-color:rgba(255,255,255,0.15); margin:12px 0;'>", unsafe_allow_html=True)
     st.markdown("""
-    <div style='font-size:11px; color:#6f7973; line-height:1.6;'>
-    <b style='color:#6f7973;'>IF4061 Visualisasi Data</b><br>
+    <div style='font-size:11px; color:rgba(255,255,255,0.6); line-height:1.6;'>
+    <b style='color:rgba(255,255,255,0.6);'>IF4061 Visualisasi Data</b><br>
     Semester 2 2025/2026<br>
     Group 14<br><br>
     Sumber: BPS, Badan Pangan Nasional

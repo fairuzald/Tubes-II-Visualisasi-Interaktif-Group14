@@ -1,25 +1,22 @@
 /* ============================================================
-   Indonesian Food Security Dashboard — Global Stylesheet
-   Light Corporate / Modern theme — DESIGN-2.md
+   Indonesian Food Security Dashboard — Premium Stylesheet
    ============================================================ */
 
-/* ------------------------------------------------------------
-   0. Font import
-   ------------------------------------------------------------ */
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-/* ------------------------------------------------------------
-   1. Root variables
-   ------------------------------------------------------------ */
 :root {
   --bg-main: #f7faf6;
   --bg-card: #ffffff;
   --bg-surface-low: #f1f4f0;
+  --bg-surface-mid: #e8ede9;
   --bg-sidebar: #004532;
   --border: #e2e8f0;
-  --border-muted: #bec9c2;
+  --border-muted: #d0d8d3;
+  --shadow-sm: 0px 1px 3px rgba(0, 0, 0, 0.04);
   --shadow-card: 0px 4px 20px rgba(0, 0, 0, 0.06);
-  --shadow-float: 0px 10px 30px rgba(0, 0, 0, 0.1);
+  --shadow-float: 0px 12px 36px rgba(0, 0, 0, 0.10);
+  --shadow-hover: 0px 8px 28px rgba(0, 69, 50, 0.12);
+  --shadow-hero: 0px 8px 32px rgba(0, 69, 50, 0.25);
   --primary: #004532;
   --primary-dark: #065f46;
   --primary-light: #a6f2d1;
@@ -31,54 +28,90 @@
   --accent-green: #15803d;
   --accent-amber: #904d00;
   --accent-red: #be123c;
+  --radius-sm: 6px;
   --radius-card: 12px;
   --radius-btn: 8px;
+  --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ------------------------------------------------------------
-   2. Global font + app background
+   0. Base
    ------------------------------------------------------------ */
 .stApp {
   font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
-}
-
-.stApp .material-icons,
-.stApp .material-symbols,
-.stApp .material-symbols-outlined,
-.stApp .material-symbols-rounded,
-.stApp .material-symbols-sharp {
-  font-family:
-    'Material Symbols Rounded', 'Material Symbols Outlined', 'Material Icons' !important;
-  font-weight: normal !important;
-  font-style: normal !important;
-  letter-spacing: normal !important;
-  text-transform: none !important;
-  white-space: nowrap !important;
-  word-wrap: normal !important;
-  direction: ltr !important;
-  font-feature-settings: 'liga' !important;
-  -webkit-font-feature-settings: 'liga' !important;
-  -webkit-font-smoothing: antialiased !important;
-}
-
-.stApp {
   background-color: var(--bg-main) !important;
   color: var(--text-primary) !important;
 }
 
 .main .block-container {
   background-color: var(--bg-main) !important;
-  padding-top: 1.5rem !important;
-  padding-bottom: 2rem !important;
+  padding-top: 1.75rem !important;
+  padding-bottom: 2.5rem !important;
 }
 
 .stMainBlockContainer {
   padding-top: 2rem !important;
 }
 
-[data-testid='stHeader'] {
-  background-color: var(--bg-main) !important;
-  border-bottom: 1px solid var(--border) !important;
+/* ------------------------------------------------------------
+   1. Typography
+   ------------------------------------------------------------ */
+h1 {
+  color: var(--primary);
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h2 {
+  color: var(--primary);
+  font-weight: 600 !important;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  line-height: 1.3;
+}
+
+h3 {
+  color: var(--text-primary);
+  font-weight: 600 !important;
+  line-height: 1.35;
+}
+
+h4, h5, h6 {
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+p {
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ------------------------------------------------------------
+   2. Hero section (Home.py)
+   ------------------------------------------------------------ */
+.hero-section {
+  background: linear-gradient(135deg, #004532 0%, #065f46 100%);
+  border-radius: var(--radius-card);
+  padding: 40px 48px 32px 48px;
+  margin-bottom: 28px;
+  text-align: center;
+  box-shadow: var(--shadow-hero);
+}
+
+.hero-section h1 {
+  color: #ffffff !important;
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+}
+
+.hero-section p {
+  color: rgba(255,255,255,0.75);
+  font-size: 0.92rem;
+  margin: 0;
 }
 
 /* ------------------------------------------------------------
@@ -89,17 +122,16 @@
   border-right: 1px solid rgba(0, 0, 0, 0.1) !important;
 }
 
-[data-testid='stSidebar'] * {
-  color: #ffffff !important;
-}
+[data-testid='stSidebar'] * { color: #ffffff !important; }
 
 [data-testid='stSidebar'] p,
 [data-testid='stSidebar'] .stMarkdown p {
-  color: rgba(255, 255, 255, 0.85) !important;
+  color: rgba(255, 255, 255, 0.80) !important;
 }
 
 [data-testid='stSidebar'] hr {
-  border-color: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  margin: 12px 0 !important;
 }
 
 [data-testid='stSidebar'] h1,
@@ -115,66 +147,226 @@
 /* Sidebar form controls */
 [data-testid='stSidebar'] [data-baseweb='select'] > div,
 [data-testid='stSidebar'] [data-testid='stSelectbox'] > div > div {
-  background-color: rgba(255, 255, 255, 0.1) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
   color: #ffffff !important;
   border-radius: var(--radius-btn) !important;
+  transition: border var(--transition);
+}
+
+[data-testid='stSidebar'] [data-baseweb='select'] > div:focus-within {
+  border-color: var(--secondary-lt) !important;
+  box-shadow: 0 0 0 2px rgba(254, 147, 44, 0.25) !important;
 }
 
 [data-testid='stSidebar'] [data-baseweb='select'] svg {
-  fill: rgba(255, 255, 255, 0.7) !important;
-  color: rgba(255, 255, 255, 0.85) !important;
+  fill: rgba(255, 255, 255, 0.65) !important;
 }
 
 [data-testid='stSidebar'] [data-baseweb='tag'] {
-  background-color: rgba(255, 255, 255, 0.18) !important;
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
   color: #ffffff !important;
 }
 
-[data-testid='stSidebar'] [data-baseweb='tag'] span {
-  color: #ffffff !important;
-}
+[data-testid='stSidebar'] [data-baseweb='tag'] span { color: #ffffff !important; }
+[data-testid='stSidebar'] [data-baseweb='tag'] button { color: rgba(255, 255, 255, 0.65) !important; }
+[data-testid='stSidebar'] [data-baseweb='tag'] button:hover { color: #ffffff !important; }
 
-[data-testid='stSidebar'] [data-baseweb='tag'] button {
-  color: rgba(255, 255, 255, 0.75) !important;
-}
-
-[data-testid='stSidebar'] [data-baseweb='tag'] button:hover {
-  color: #ffffff !important;
-}
-
-/* Sidebar multiselect input */
 [data-testid='stSidebar'] [data-baseweb='input'] input {
-  background-color: rgba(255, 255, 255, 0.1) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
   color: #ffffff !important;
+}
+
+/* Sidebar radio */
+[data-testid='stSidebar'] [data-testid='stRadio'] label,
+[data-testid='stSidebar'] [data-testid='stRadio'] p,
+[data-testid='stSidebar'] [data-testid='stRadio'] span {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+[data-testid='stSidebar'] [data-testid='stRadio'] svg { fill: #ffffff !important; }
+
+/* Sidebar slider */
+[data-testid='stSidebar'] [data-testid='stSlider'] div[style*='rgb(255'],
+[data-testid='stSidebar'] [data-testid='stSlider'] div[style*='background: rgb(255'],
+[data-testid='stSidebar'] [data-testid='stSlider'] div[style*='background-color: rgb(255'] {
+  background: var(--primary-light) !important;
+  background-color: var(--primary-light) !important;
+}
+
+[data-testid='stSidebar'] [data-testid='stSlider'] [role='slider'] {
+  background-color: #ffffff !important;
+  border: 2px solid var(--primary-light) !important;
+}
+
+/* Sidebar label overrides */
+[data-testid='stSidebar'] [data-testid='stSelectbox'] label,
+[data-testid='stSidebar'] [data-testid='stSelectbox'] label p,
+[data-testid='stSidebar'] [data-testid='stSelectbox'] label span,
+[data-testid='stSidebar'] [data-testid='stMultiSelect'] label,
+[data-testid='stSidebar'] [data-testid='stMultiSelect'] label p,
+[data-testid='stSidebar'] [data-testid='stMultiSelect'] label span {
+  color: rgba(255, 255, 255, 0.85) !important;
+  opacity: 1 !important;
+}
+
+[data-testid='stSidebar'] [data-baseweb='select'],
+[data-testid='stSidebar'] [data-baseweb='select'] *,
+[data-testid='stSidebar'] [data-testid='stSelectbox'],
+[data-testid='stSidebar'] [data-testid='stSelectbox'] *,
+[data-testid='stSidebar'] [data-testid='stMultiSelect'],
+[data-testid='stSidebar'] [data-testid='stMultiSelect'] * {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Sidebar select chevron */
+[data-testid='stSidebar'] [data-baseweb='select'] svg,
+[data-testid='stSidebar'] [data-testid='stSelectbox'] svg,
+[data-testid='stSidebar'] [data-testid='stMultiSelect'] svg {
+  fill: rgba(255, 255, 255, 0.8) !important;
 }
 
 /* ------------------------------------------------------------
-   4. Headings
+   4. Cards — premium with hover lift
    ------------------------------------------------------------ */
-h1 {
+
+/* Narrative cards (Home.py) */
+.narrative-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  height: 170px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.narrative-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* Navigation cards (Home.py) */
+.nav-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 18px 12px;
+  text-align: center;
+  cursor: pointer;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.nav-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
+}
+
+/* Headline card — page-level section header */
+.headline-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 7px 52px 24px 32px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition);
+}
+
+.headline-card:hover {
+  box-shadow: var(--shadow-card);
+}
+
+.headline-card h1,
+.headline-card h2 {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+}
+
+.headline-card p {
+  color: var(--text-secondary);
+  margin: 6px 0 0 0 !important;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.headline-card > div > div,
+.headline-card [data-testid='stMarkdownContainer'] > * {
+  margin-bottom: 0 !important;
+}
+
+/* KPI card — compact metric display */
+.kpi-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 16px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.kpi-card:hover {
+  box-shadow: var(--shadow-card);
+}
+
+.kpi-card .kpi-label {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.kpi-card .kpi-value {
   color: var(--primary);
-  font-weight: 700 !important;
-  letter-spacing: -0.02em;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.1;
 }
 
-h2 {
+.kpi-card .kpi-sub {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  margin-top: 4px;
+}
+
+.kpi-card.danger .kpi-value { color: var(--accent-red); }
+.kpi-card.warning .kpi-value { color: var(--secondary); }
+.kpi-card.success .kpi-value { color: var(--accent-green); }
+
+/* Info card — generic content card (used in Clustering.py) */
+.info-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition);
+}
+
+.info-card:hover {
+  box-shadow: var(--shadow-card);
+}
+
+/* Section heading */
+.section-heading {
   color: var(--primary);
-  font-weight: 600 !important;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 6px;
-}
-
-h3 {
-  color: var(--text-primary);
-  font-weight: 600 !important;
-}
-
-h4,
-h5,
-h6 {
-  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
 }
 
 /* ------------------------------------------------------------
@@ -186,6 +378,11 @@ h6 {
   border-radius: var(--radius-card) !important;
   padding: 16px 20px !important;
   margin-bottom: 8px !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+[data-testid='stMetric']:hover {
   box-shadow: var(--shadow-card) !important;
 }
 
@@ -215,15 +412,73 @@ h6 {
   color: var(--accent-red) !important;
 }
 
+[data-testid='stMetric'] [data-testid='stTooltipIcon'],
+[data-testid='stMetric'] [data-testid='stTooltipIcon'] *,
+[data-testid='stMetric'] svg {
+  color: var(--text-secondary) !important;
+  fill: var(--text-secondary) !important;
+  opacity: 0.7 !important;
+}
+
 /* ------------------------------------------------------------
-   6. Dataframe / Table
+   6. ARIMA metric card variant
+   ------------------------------------------------------------ */
+.arima-metric-card {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+  padding: 14px 16px;
+  min-height: 116px;
+  text-align: left;
+}
+
+.arima-metric-card .metric-title {
+  color: var(--text-primary) !important;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.arima-metric-card .metric-main-value {
+  color: var(--primary-dark) !important;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.arima-metric-card .delta-value {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.delta-value.danger,
+.gap-value.danger {
+  color: var(--accent-red) !important;
+}
+
+.delta-value.success,
+.gap-value.success {
+  color: var(--primary-dark) !important;
+}
+
+.gap-value.success-soft {
+  color: var(--accent-green) !important;
+}
+
+/* ------------------------------------------------------------
+   7. Dataframe / Table
    ------------------------------------------------------------ */
 [data-testid='stDataFrame'],
 [data-testid='stTable'] {
   background-color: var(--bg-card) !important;
   border: 1px solid var(--border) !important;
   border-radius: var(--radius-card) !important;
-  box-shadow: var(--shadow-card) !important;
+  box-shadow: var(--shadow-sm) !important;
+  overflow: hidden !important;
 }
 
 [data-testid='stDataFrame'] th,
@@ -235,6 +490,7 @@ h6 {
   font-size: 0.78rem !important;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  padding: 10px 14px !important;
 }
 
 [data-testid='stDataFrame'] td,
@@ -242,6 +498,7 @@ h6 {
   background-color: var(--bg-card) !important;
   color: var(--text-primary) !important;
   border-bottom: 1px solid var(--border) !important;
+  padding: 8px 14px !important;
 }
 
 [data-testid='stDataFrame'] tr:nth-child(even) td,
@@ -251,7 +508,7 @@ h6 {
 
 [data-testid='stDataFrame'] tr:hover td,
 [data-testid='stTable'] tr:hover td {
-  background-color: #ecf4f0 !important;
+  background-color: #e3f0e9 !important;
 }
 
 .dvn-scroller {
@@ -259,7 +516,7 @@ h6 {
 }
 
 /* ------------------------------------------------------------
-   7. Form controls — selectbox
+   8. Form controls — selectbox & multiselect
    ------------------------------------------------------------ */
 [data-testid='stSelectbox'] > div > div,
 [data-baseweb='select'] > div {
@@ -267,8 +524,42 @@ h6 {
   border: 1px solid var(--border) !important;
   color: var(--text-primary) !important;
   border-radius: var(--radius-btn) !important;
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
+[data-testid='stSelectbox'] > div > div:hover,
+[data-baseweb='select'] > div:hover {
+  border-color: var(--border-muted) !important;
+}
+
+[data-baseweb='select'] > div:focus-within {
+  border-color: var(--primary-dark) !important;
+  box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.15) !important;
+}
+
+[data-baseweb='popover'] {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-float) !important;
+  border-radius: var(--radius-btn) !important;
+  overflow: hidden !important;
+}
+
+[data-baseweb='menu'] {
+  background-color: var(--bg-card) !important;
+}
+
+[data-baseweb='menu'] li {
+  color: var(--text-primary) !important;
+  padding: 8px 12px !important;
+}
+
+[data-baseweb='menu'] li:hover {
+  background-color: var(--bg-surface-low) !important;
+  color: var(--primary-dark) !important;
+}
+
+/* Labels */
 [data-testid='stSelectbox'] label,
 [data-testid='stSelectbox'] label p,
 [data-testid='stSelectbox'] label span,
@@ -280,16 +571,7 @@ h6 {
 [data-testid='stDateInput'] label span {
   color: var(--text-primary) !important;
   opacity: 1 !important;
-}
-
-[data-testid='stSidebar'] [data-testid='stSelectbox'] label,
-[data-testid='stSidebar'] [data-testid='stSelectbox'] label p,
-[data-testid='stSidebar'] [data-testid='stSelectbox'] label span,
-[data-testid='stSidebar'] [data-testid='stMultiSelect'] label,
-[data-testid='stSidebar'] [data-testid='stMultiSelect'] label p,
-[data-testid='stSidebar'] [data-testid='stMultiSelect'] label span {
-  color: rgba(255, 255, 255, 0.85) !important;
-  opacity: 1 !important;
+  font-weight: 500 !important;
 }
 
 [data-testid='stSelectbox'] [data-baseweb='select'] *,
@@ -298,6 +580,7 @@ h6 {
   opacity: 1 !important;
 }
 
+/* Chevron visibility */
 [data-testid='stSelectbox'] [data-baseweb='select'] svg,
 [data-testid='stMultiSelect'] [data-baseweb='select'] svg,
 [data-baseweb='select'] svg {
@@ -308,43 +591,21 @@ h6 {
   color: var(--text-primary) !important;
 }
 
-[data-testid='stSidebar'] [data-baseweb='select'] svg,
-[data-testid='stSidebar'] [data-testid='stSelectbox'] svg,
-[data-testid='stSidebar'] [data-testid='stMultiSelect'] svg {
-  fill: rgba(255, 255, 255, 0.85) !important;
-  color: rgba(255, 255, 255, 0.85) !important;
-}
-
-[data-baseweb='select'] > div:focus-within {
-  border-color: var(--primary-dark) !important;
-  box-shadow: 0 0 0 2px rgba(6, 95, 70, 0.2) !important;
-}
-
-[data-baseweb='popover'] {
-  background-color: var(--bg-card) !important;
-  border: 1px solid var(--border) !important;
-  box-shadow: var(--shadow-float) !important;
-  border-radius: var(--radius-btn) !important;
-}
-
-[data-baseweb='menu'] {
-  background-color: var(--bg-card) !important;
-}
-
-[data-baseweb='menu'] li {
-  color: var(--text-primary) !important;
-}
-
-[data-baseweb='menu'] li:hover {
-  background-color: var(--bg-surface-low) !important;
+/* Tags */
+[data-baseweb='tag'] {
+  background-color: #ecf4f0 !important;
+  border: 1px solid var(--primary-light) !important;
   color: var(--primary-dark) !important;
+  border-radius: var(--radius-sm) !important;
 }
+
+[data-baseweb='tag'] span { color: var(--primary-dark) !important; }
+[data-baseweb='tag'] button { color: var(--text-muted) !important; }
+[data-baseweb='tag'] button:hover { color: var(--accent-red) !important; }
 
 /* ------------------------------------------------------------
-   8. Form controls — slider
+   9. Form controls — slider
    ------------------------------------------------------------ */
-
-/* Override Streamlit's inline red fill (rgb(255, 75, 75)) on any div inside slider */
 [data-testid='stSlider'] div[style*='rgb(255'],
 [data-testid='stSlider'] div[style*='background: rgb(255'],
 [data-testid='stSlider'] div[style*='background-color: rgb(255'] {
@@ -352,29 +613,10 @@ h6 {
   background-color: var(--primary-dark) !important;
 }
 
-/* Sidebar: same override but with light green */
-[data-testid='stSidebar'] [data-testid='stSlider'] div[style*='rgb(255'],
-[data-testid='stSidebar']
-  [data-testid='stSlider']
-  div[style*='background: rgb(255'],
-[data-testid='stSidebar']
-  [data-testid='stSlider']
-  div[style*='background-color: rgb(255'] {
-  background: var(--primary-light) !important;
-  background-color: var(--primary-light) !important;
-}
-
-/* Thumb */
 [data-testid='stSlider'] [role='slider'] {
   background-color: var(--primary-dark) !important;
   border: 2px solid var(--bg-card) !important;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2) !important;
-  outline: none !important;
-}
-
-[data-testid='stSidebar'] [data-testid='stSlider'] [role='slider'] {
-  background-color: #ffffff !important;
-  border: 2px solid var(--primary-light) !important;
 }
 
 [data-testid='stSlider'] [data-testid='stThumbValue'] {
@@ -382,10 +624,7 @@ h6 {
 }
 
 /* ------------------------------------------------------------
-   9. Form controls — multiselect
-   ------------------------------------------------------------ */
-/* ------------------------------------------------------------
-   7b. Form controls - radio
+   10. Form controls — radio
    ------------------------------------------------------------ */
 [data-testid='stRadio'] label,
 [data-testid='stRadio'] p,
@@ -401,47 +640,8 @@ h6 {
   fill: var(--primary-dark) !important;
 }
 
-[data-testid='stSidebar'] [data-testid='stRadio'] label,
-[data-testid='stSidebar'] [data-testid='stRadio'] p,
-[data-testid='stSidebar'] [data-testid='stRadio'] span {
-  color: #ffffff !important;
-}
-
-[data-testid='stSidebar'] [data-testid='stRadio'] [role='radiogroup'] label,
-[data-testid='stSidebar'] [data-testid='stRadio'] [role='radiogroup'] label p,
-[data-testid='stSidebar']
-  [data-testid='stRadio']
-  [role='radiogroup']
-  label
-  span {
-  color: rgba(255, 255, 255, 0.85) !important;
-}
-
-[data-testid='stSidebar'] [data-testid='stRadio'] svg {
-  fill: #ffffff !important;
-}
-
-[data-baseweb='tag'] {
-  background-color: #ecf4f0 !important;
-  border: 1px solid var(--primary-light) !important;
-  color: var(--primary-dark) !important;
-  border-radius: 6px !important;
-}
-
-[data-baseweb='tag'] span {
-  color: var(--primary-dark) !important;
-}
-
-[data-baseweb='tag'] button {
-  color: var(--text-muted) !important;
-}
-
-[data-baseweb='tag'] button:hover {
-  color: var(--accent-red) !important;
-}
-
 /* ------------------------------------------------------------
-   10. Text input / number input
+   11. Text / number input
    ------------------------------------------------------------ */
 [data-testid='stTextInput'] input,
 [data-testid='stNumberInput'] input,
@@ -450,17 +650,18 @@ h6 {
   border: 1px solid var(--border) !important;
   color: var(--text-primary) !important;
   border-radius: var(--radius-btn) !important;
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 [data-testid='stTextInput'] input:focus,
 [data-testid='stNumberInput'] input:focus,
 [data-testid='stTextArea'] textarea:focus {
   border-color: var(--primary-dark) !important;
-  box-shadow: 0 0 0 2px rgba(6, 95, 70, 0.2) !important;
+  box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.15) !important;
 }
 
 /* ------------------------------------------------------------
-   11. Buttons
+   12. Buttons
    ------------------------------------------------------------ */
 [data-testid='stButton'] > button {
   background-color: var(--bg-card) !important;
@@ -468,15 +669,14 @@ h6 {
   color: var(--text-secondary) !important;
   border-radius: var(--radius-btn) !important;
   font-weight: 600 !important;
-  transition:
-    background-color 0.15s,
-    border-color 0.15s;
+  transition: all var(--transition);
 }
 
 [data-testid='stButton'] > button:hover {
   background-color: var(--bg-surface-low) !important;
   border-color: var(--primary-dark) !important;
   color: var(--primary-dark) !important;
+  box-shadow: var(--shadow-sm);
 }
 
 [data-testid='stButton'] > button[kind='primary'] {
@@ -487,11 +687,11 @@ h6 {
 
 [data-testid='stButton'] > button[kind='primary']:hover {
   background-color: var(--primary) !important;
-  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(6, 95, 70, 0.3);
 }
 
 /* ------------------------------------------------------------
-   12. Alert / info / warning / error / success boxes
+   13. Alert / info / warning / error / success
    ------------------------------------------------------------ */
 [data-testid='stInfo'],
 .stAlert[data-baseweb='notification'][kind='info'] {
@@ -526,24 +726,28 @@ h6 {
 }
 
 /* ------------------------------------------------------------
-   13. Tabs
+   14. Tabs
    ------------------------------------------------------------ */
 [data-testid='stTabs'] [role='tablist'] {
   border-bottom: 1px solid var(--border) !important;
   background-color: transparent !important;
+  gap: 2px;
 }
 
 [data-testid='stTabs'] [role='tab'] {
   color: var(--text-muted) !important;
   border-bottom: 2px solid transparent !important;
   background-color: transparent !important;
-  padding: 8px 16px !important;
+  padding: 10px 20px !important;
   font-weight: 500;
+  font-size: 0.88rem;
+  transition: color var(--transition), border-color var(--transition);
 }
 
 [data-testid='stTabs'] [role='tab'][aria-selected='true'] {
   color: var(--primary-dark) !important;
   border-bottom: 2px solid var(--primary-dark) !important;
+  font-weight: 600;
 }
 
 [data-testid='stTabs'] [role='tab']:hover {
@@ -552,62 +756,45 @@ h6 {
 
 [data-testid='stTabs'] [role='tabpanel'] {
   background-color: var(--bg-main) !important;
-  padding-top: 1rem !important;
+  padding-top: 1.25rem !important;
 }
 
 /* ------------------------------------------------------------
-   14. Expander
+   15. Expander
    ------------------------------------------------------------ */
 [data-testid='stExpander'] {
   background-color: var(--bg-card) !important;
   border: 1px solid var(--border) !important;
   border-radius: var(--radius-card) !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: box-shadow var(--transition);
+}
+
+[data-testid='stExpander']:hover {
   box-shadow: var(--shadow-card) !important;
 }
 
 [data-testid='stExpander'] summary {
   color: var(--text-primary) !important;
   font-weight: 600 !important;
+  padding: 12px 16px !important;
+  border-radius: var(--radius-card) !important;
 }
 
 [data-testid='stExpander'] summary:hover {
   color: var(--primary-dark) !important;
+  background-color: #ecf4f0 !important;
+}
+
+[data-testid='stExpander'] details[open] summary {
+  background-color: #ecf4f0 !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: var(--radius-card) var(--radius-card) 0 0 !important;
 }
 
 /* ------------------------------------------------------------
-   15. Progress bar
+   16. Progress bar
    ------------------------------------------------------------ */
-/* Keep selected expanders readable, especially cluster detail panels. */
-[data-testid='stExpander'] summary,
-[data-testid='stExpander'] summary *,
-[data-testid='stExpander'] summary[aria-expanded='true'],
-[data-testid='stExpander'] summary[aria-expanded='true'] * {
-  color: var(--text-primary) !important;
-  opacity: 1 !important;
-}
-
-[data-testid='stExpander'] summary[aria-expanded='true'] {
-  background-color: #ecf4f0 !important;
-  border-color: var(--primary-light) !important;
-}
-
-[data-testid='stExpander'] details[open] summary,
-[data-testid='stExpander'] details[open] summary *,
-[data-testid='stExpander'] summary:hover,
-[data-testid='stExpander'] summary:hover * {
-  color: var(--text-primary) !important;
-  background-color: #ecf4f0 !important;
-  opacity: 1 !important;
-}
-
-[data-testid='stExpander'] summary svg,
-[data-testid='stExpander'] details[open] summary svg,
-[data-testid='stExpander'] summary:hover svg {
-  fill: var(--text-primary) !important;
-  color: var(--text-primary) !important;
-  opacity: 1 !important;
-}
-
 [data-testid='stProgress'] > div > div > div {
   background-color: var(--primary-dark) !important;
 }
@@ -618,101 +805,107 @@ h6 {
 }
 
 /* ------------------------------------------------------------
-   16. Plotly chart container
+   17. Plotly chart container
    ------------------------------------------------------------ */
 [data-testid='stPlotlyChart'] {
   background-color: var(--bg-card) !important;
   border: 1px solid var(--border) !important;
   border-radius: var(--radius-card) !important;
-  padding: 10px 8px 6px 10px !important;
-  box-shadow: var(--shadow-card) !important;
+  padding: 12px 8px 8px 12px !important;
+  box-shadow: var(--shadow-sm) !important;
   overflow: hidden !important;
+  transition: box-shadow var(--transition);
+}
+
+[data-testid='stPlotlyChart']:hover {
+  box-shadow: var(--shadow-card) !important;
+}
+
+/* Plotly text contrast */
+[data-testid='stPlotlyChart'] .xtitle,
+[data-testid='stPlotlyChart'] .ytitle,
+[data-testid='stPlotlyChart'] .gtitle,
+[data-testid='stPlotlyChart'] .xtick text,
+[data-testid='stPlotlyChart'] .ytick text,
+[data-testid='stPlotlyChart'] .legendtext,
+[data-testid='stPlotlyChart'] .annotation-text,
+[data-testid='stPlotlyChart'] .annotation text {
+  fill: var(--text-primary) !important;
+  color: var(--text-primary) !important;
+  opacity: 1 !important;
 }
 
 /* ------------------------------------------------------------
-   17. Custom component classes (for st.markdown HTML injection)
+   18. Badge / chip
    ------------------------------------------------------------ */
-
-/* Headline card — page-level section header */
-.headline-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 7px 52px 24px 32px;
-  margin-bottom: 25px;
-  box-shadow: var(--shadow-card);
-}
-
-.headline-card h1,
-.headline-card h2 {
-  border-bottom: none !important;
-  padding-bottom: 0 !important;
-  margin: 0 !important;
-  line-height: 1.25 !important;
-}
-
-.headline-card p {
-  color: var(--text-secondary);
-  margin: 4px 0 0 0 !important;
-  font-size: 0.92rem;
-  line-height: 1.4;
-}
-
-/* Remove stray bottom margin from Streamlit's wrapper divs inside the card */
-.headline-card > div > div,
-.headline-card [data-testid='stMarkdownContainer'] > * {
-  margin-bottom: 0 !important;
-}
-
-/* KPI card — compact metric display */
-.kpi-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 16px 20px;
-  text-align: center;
-  box-shadow: var(--shadow-card);
-}
-
-.kpi-card .kpi-label {
-  color: var(--text-muted);
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 9999px;
   font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   font-weight: 600;
-  margin-bottom: 6px;
+  letter-spacing: 0.03em;
 }
 
-.kpi-card .kpi-value {
-  color: var(--primary);
-  font-size: 1.8rem;
-  font-weight: 700;
-  line-height: 1.1;
+.badge.green {
+  background-color: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #86efac;
 }
 
-.kpi-card .kpi-sub {
-  color: var(--text-muted);
-  font-size: 0.78rem;
-  margin-top: 4px;
+.badge.amber {
+  background-color: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fcd34d;
 }
 
-.kpi-card.danger .kpi-value {
-  color: var(--accent-red);
-}
-.kpi-card.warning .kpi-value {
-  color: var(--secondary);
-}
-.kpi-card.success .kpi-value {
-  color: var(--accent-green);
+.badge.red {
+  background-color: #fff1f2;
+  color: #9f1239;
+  border: 1px solid #fca5a5;
 }
 
-/* Section divider */
+.badge.orange {
+  background-color: #fff7ed;
+  color: #9a3412;
+  border: 1px solid #fdba74;
+}
+
+/* ------------------------------------------------------------
+   19. Utility classes
+   ------------------------------------------------------------ */
+.spacer-8  { margin-bottom: 8px !important; }
+.spacer-12 { margin-bottom: 12px !important; }
+.spacer-16 { margin-bottom: 16px !important; }
+.spacer-24 { margin-bottom: 24px !important; }
+.spacer-28 { margin-bottom: 28px !important; }
+.spacer-32 { margin-top: 32px !important; }
+
+.table-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
 .section-divider {
   border: none;
   border-top: 1px solid var(--border);
   margin: 20px 0;
 }
 
+/* Footer pattern */
+.page-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.8;
+}
+
+/* Opacity fix for various Streamlit elements */
 .headline-card b,
 .headline-card strong,
 .kpi-card b,
@@ -730,81 +923,8 @@ h6 {
   opacity: 1 !important;
 }
 
-.headline-card p,
-.kpi-card p,
-[data-testid='stMetricLabel'],
-[data-testid='stMetricLabel'] *,
-[data-testid='stMetricValue'],
-[data-testid='stMetricValue'] * {
-  color: var(--primary-dark) !important;
-}
-
-[data-testid='stMetricLabel'],
-[data-testid='stMetricLabel'] * {
-  color: var(--text-primary) !important;
-}
-
-[data-testid='stMetricDelta'],
-[data-testid='stMetricDelta'] * {
-  opacity: 1 !important;
-}
-
-[data-testid='stMetric'] [data-testid='stTooltipIcon'],
-[data-testid='stMetric'] [data-testid='stTooltipIcon'] *,
-[data-testid='stMetric'] svg {
-  color: var(--text-secondary) !important;
-  fill: var(--text-secondary) !important;
-  opacity: 0.75 !important;
-}
-
 .kpi-card .metric-title {
   color: var(--text-primary) !important;
-}
-
-.arima-metric-card {
-  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-  padding: 14px 16px;
-  min-height: 116px;
-  text-align: left;
-}
-
-.arima-metric-card .metric-title {
-  color: var(--text-primary) !important;
-  font-size: 0.875rem;
-  line-height: 1.25;
-  margin-bottom: 6px;
-}
-
-.arima-metric-card .metric-main-value {
-  color: var(--primary-dark) !important;
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.15;
-}
-
-.arima-metric-card .delta-value {
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1.35;
-  margin-top: 2px;
-}
-
-.kpi-card .gap-value.danger,
-.kpi-card .delta-value.danger {
-  color: var(--accent-red) !important;
-}
-
-.kpi-card .gap-value.success,
-.kpi-card .delta-value.success {
-  color: var(--primary-dark) !important;
-}
-
-.kpi-card .gap-value.success-soft {
-  color: var(--accent-green) !important;
 }
 
 .kpi-card [style*='color:#6f7973'],
@@ -828,56 +948,20 @@ h6 {
   color: var(--primary-dark) !important;
 }
 
-/* Badge / chip */
-.badge {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 9999px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-}
-
-.badge.green {
-  background-color: #f0fdf4;
-  color: #15803d;
-  border: 1px solid #86efac;
-}
-.badge.amber {
-  background-color: #fffbeb;
-  color: #92400e;
-  border: 1px solid #fcd34d;
-}
-.badge.red {
-  background-color: #fff1f2;
-  color: #9f1239;
-  border: 1px solid #fca5a5;
-}
-.badge.orange {
-  background-color: #fff7ed;
-  color: #9a3412;
-  border: 1px solid #fdba74;
-}
-
-/* Plotly text contrast */
-[data-testid='stPlotlyChart'] .xtitle,
-[data-testid='stPlotlyChart'] .ytitle,
-[data-testid='stPlotlyChart'] .gtitle,
-[data-testid='stPlotlyChart'] .xtick text,
-[data-testid='stPlotlyChart'] .ytick text,
-[data-testid='stPlotlyChart'] .legendtext,
-[data-testid='stPlotlyChart'] .annotation-text,
-[data-testid='stPlotlyChart'] .annotation text {
-  fill: var(--text-primary) !important;
+/* Metric label color fix */
+[data-testid='stMetricLabel'],
+[data-testid='stMetricLabel'] * {
   color: var(--text-primary) !important;
+}
+
+[data-testid='stMetricDelta'],
+[data-testid='stMetricDelta'] * {
   opacity: 1 !important;
 }
 
 /* ------------------------------------------------------------
-   18. Hide Streamlit branding / default chrome
-    ------------------------------------------------------------ */
-header,
-[data-testid='stHeader'],
+   20. Hide toolbars & chrome, keep sidebar functional.
+   ------------------------------------------------------------ */
 [data-testid='stToolbar'],
 [data-testid='stDecoration'],
 [data-testid='stStatusWidget'],
@@ -886,169 +970,101 @@ footer {
   display: none !important;
 }
 
-[data-testid='collapsedControl'],
-[data-testid='stSidebarCollapsedControl'],
-[data-testid='stBaseButton-header'],
-[data-testid='stBaseButton-headerNoPadding'],
-[data-testid='baseButton-header'],
-[data-testid='baseButton-headerNoPadding'] {
-  display: flex !important;
+/* When sidebar is collapsed:
+   - Outer container: zero width + hidden (hides the resize handle too)
+   - Inner section (Emotion-animated): nullify translateX, zero width, overflow visible
+   - The collapse button: extracted from the hidden flow via absolute positioning */
+[data-testid='stSidebar'][aria-expanded='false'] {
+  width: 0 !important;
+  overflow: visible !important;
+  visibility: hidden !important;
+}
+
+[data-testid='stSidebar'][aria-expanded='false'] > section {
+  transform: none !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  width: 0 !important;
+  overflow: visible !important;
+  border: none !important;
+}
+
+/* Floating pill — always visible on the left edge */
+[data-testid='stSidebar'][aria-expanded='false'] [data-testid='stSidebarCollapseButton'] {
   visibility: visible !important;
   opacity: 1 !important;
   pointer-events: auto !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 0 !important;
+  transform: translateY(-50%) !important;
   z-index: 999999 !important;
-}
-
-[data-testid='collapsedControl'],
-[data-testid='stSidebarCollapsedControl'] {
-  background: var(--bg-card) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: var(--radius-btn) !important;
-  box-shadow: var(--shadow-card) !important;
-}
-
-[data-testid='collapsedControl'] svg,
-[data-testid='stSidebarCollapsedControl'] svg {
-  visibility: visible !important;
-  opacity: 1 !important;
-  color: #000000 !important;
-  fill: #000000 !important;
-  stroke: #000000 !important;
-}
-
-[data-testid='collapsedControl'] button,
-[data-testid='stSidebarCollapsedControl'] button,
-[data-testid='collapsedControl'] span,
-[data-testid='stSidebarCollapsedControl'] span {
-  color: #000000 !important;
-  opacity: 1 !important;
-}
-
-[data-testid='stSidebar'] [data-testid='baseButton-header'],
-[data-testid='stSidebar'] [data-testid='baseButton-headerNoPadding'],
-[data-testid='stSidebar'] [data-testid='stBaseButton-header'],
-[data-testid='stSidebar'] [data-testid='stBaseButton-headerNoPadding'],
-[data-testid='stSidebar'] [aria-label='Close sidebar'],
-[data-testid='stSidebar'] [aria-label='Close sidebar'] *,
-[data-testid='stSidebar'] [data-testid='baseButton-header'] *,
-[data-testid='stSidebar'] [data-testid='baseButton-headerNoPadding'] *,
-[data-testid='stSidebar'] [data-testid='stBaseButton-header'] *,
-[data-testid='stSidebar'] [data-testid='stBaseButton-headerNoPadding'] * {
-  color: #ffffff !important;
-  fill: #ffffff !important;
-  stroke: #ffffff !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-
-[data-testid='stSidebar'] [aria-label='Close sidebar'],
-[data-testid='stSidebar'] [data-testid='baseButton-header'],
-[data-testid='stSidebar'] [data-testid='baseButton-headerNoPadding'],
-[data-testid='stSidebar'] [data-testid='stBaseButton-header'],
-[data-testid='stSidebar'] [data-testid='stBaseButton-headerNoPadding'] {
   display: flex !important;
-  pointer-events: auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-left: none !important;
+  border-radius: 0 8px 8px 0 !important;
+  padding: 16px 5px !important;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.06) !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  transition: box-shadow 0.2s ease !important;
 }
 
-[data-testid='stHeader'] button[kind='header'],
-[data-testid='stHeader'] button[kind='headerNoPadding'],
-[data-testid='stHeader'] button[data-testid^='stBaseButton-header'],
-[data-testid='stHeader'] button[kind='header'] *,
-[data-testid='stHeader'] button[kind='headerNoPadding'] *,
-[data-testid='stHeader'] button[data-testid^='stBaseButton-header'] * {
-  color: #000000 !important;
-  fill: #000000 !important;
-  stroke: #000000 !important;
-  opacity: 1 !important;
+[data-testid='stSidebar'][aria-expanded='false'] [data-testid='stSidebarCollapseButton']:hover {
+  box-shadow: 0px 6px 24px rgba(0, 0, 0, 0.1) !important;
+}
+
+[data-testid='stSidebar'][aria-expanded='false'] [data-testid='stSidebarCollapseButton'] button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 4px !important;
+  background: none !important;
+  border: none !important;
+  cursor: pointer !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+}
+
+/* Override sidebar's forced white text for the floating pill's icon */
+[data-testid='stSidebar'][aria-expanded='false'] [data-testid='stSidebarCollapseButton'] * {
+  color: #181c1a !important;
+  fill: #181c1a !important;
+}
+
+/* Expanded state — keep the collapse button always visible (not hover-only) */
+[data-testid='stSidebar'][aria-expanded='true'] [data-testid='stSidebarCollapseButton'] {
   visibility: visible !important;
-}
-
-[data-testid='stSidebar'] button[kind='header'],
-[data-testid='stSidebar'] button[kind='headerNoPadding'],
-[data-testid='stSidebar'] button[data-testid^='stBaseButton-header'],
-[data-testid='stSidebar'] button[kind='header'] *,
-[data-testid='stSidebar'] button[kind='headerNoPadding'] *,
-[data-testid='stSidebar'] button[data-testid^='stBaseButton-header'] * {
-  color: #ffffff !important;
-  fill: #ffffff !important;
-  stroke: #ffffff !important;
   opacity: 1 !important;
-  visibility: visible !important;
-}
-
-button[aria-label*='sidebar' i],
-button[aria-label*='sidebar' i] * {
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-
-[data-testid='stSidebar'] [data-baseweb='select'],
-[data-testid='stSidebar'] [data-baseweb='select'] *,
-[data-testid='stSidebar'] [data-testid='stSelectbox'],
-[data-testid='stSidebar'] [data-testid='stSelectbox'] *,
-[data-testid='stSidebar'] [data-testid='stMultiSelect'],
-[data-testid='stSidebar'] [data-testid='stMultiSelect'] * {
-  color: rgba(255, 255, 255, 0.9) !important;
-}
-
-[data-testid='stSidebar'] [data-baseweb='select'] svg,
-[data-testid='stSidebar'] [data-testid='stSelectbox'] svg,
-[data-testid='stSidebar'] [data-testid='stMultiSelect'] svg {
-  fill: rgba(255, 255, 255, 0.9) !important;
-  color: rgba(255, 255, 255, 0.9) !important;
 }
 
 /* ------------------------------------------------------------
-   19. Custom scrollbar
+   21. Custom scrollbar
    ------------------------------------------------------------ */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-main);
-}
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
   background-color: var(--border-muted);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background-color: var(--primary-dark);
+  background-color: var(--text-muted);
 }
-::-webkit-scrollbar-corner {
-  background: var(--bg-main);
-}
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-muted) var(--bg-main);
-}
-
-@media (max-width: 768px) {
-  .headline-card p,
-  .kpi-card p {
-    font-size: 0.9rem !important;
-    line-height: 1.45 !important;
-  }
-
-  .headline-card b,
-  .headline-card strong,
-  .kpi-card b,
-  .kpi-card strong {
-    font-size: 1.12em;
-  }
-}
+::-webkit-scrollbar-corner { background: transparent; }
+* { scrollbar-width: thin; scrollbar-color: var(--border-muted) transparent; }
 
 /* ------------------------------------------------------------
-   20. Responsive tweaks
+   22. Responsive
    ------------------------------------------------------------ */
 @media (max-width: 768px) {
-  .kpi-card {
-    padding: 12px 14px;
-  }
-  .kpi-card .kpi-value {
-    font-size: 1.4rem;
-  }
-  .headline-card {
-    padding: 16px;
-  }
+  .kpi-card { padding: 12px 14px; }
+  .kpi-card .kpi-value { font-size: 1.4rem; }
+  .headline-card { padding: 16px; }
+  .hero-section { padding: 28px 20px; }
+  .hero-section h1 { font-size: 1.5rem; }
+  .narrative-card { height: auto; }
+  .nav-card { height: auto; padding: 14px 10px; }
 }
