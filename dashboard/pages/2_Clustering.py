@@ -89,8 +89,8 @@ with st.sidebar:
 
     st.markdown("<hr style='border-color:rgba(255,255,255,0.15); margin:12px 0;'>", unsafe_allow_html=True)
     st.markdown("""
-    <div style='font-size:11px; color:#6f7973; line-height:1.6;'>
-    <b style='color:#6f7973;'>IF4061 Visualisasi Data</b><br>
+    <div style='font-size:11px; color:rgba(255,255,255,0.6); line-height:1.6;'>
+    <b style='color:rgba(255,255,255,0.6);'>IF4061 Visualisasi Data</b><br>
     Semester 2 2025/2026<br>
     Group 14<br><br>
     Sumber: BPS, Badan Pangan Nasional
@@ -101,27 +101,11 @@ with st.sidebar:
 # 4. Section 1: Headline card
 # ---------------------------------------------------------------------------
 st.markdown("""
-<div style='
-    background: linear-gradient(135deg, #004532 0%, #065f46 100%);
-    border-radius: 12px;
-    padding: 32px 48px 24px 48px;
-    margin-bottom: 28px;
-    text-align: center;
-    box-shadow: 0px 4px 20px rgba(0, 69, 50, 0.2);
-'>
-  <h1 style='
-    color: #ffffff;
-    font-size: 1.9rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    margin: 0 0 10px 0;
-  '>Klaster Wilayah Berdasarkan Kondisi Ketahanan Pangan</h1>
-  <p style='
-    color: rgba(255,255,255,0.7);
-    font-size: 0.95rem;
-    font-style: italic;
-    margin: 0;
-  '>"Tidak semua provinsi rawan memiliki masalah yang sama, K-Means mengungkap polanya"</p>
+<div class='hero-section' style='padding:32px 48px 24px 48px;'>
+  <h1 style='font-size:1.9rem; font-weight:700; letter-spacing:0.02em; margin:0 0 10px 0;'>
+    Klaster Wilayah Berdasarkan Kondisi Ketahanan Pangan
+  </h1>
+  <p style='font-style:italic; font-size:0.95rem;'>"Tidak semua provinsi rawan memiliki masalah yang sama, K-Means mengungkap polanya"</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -173,13 +157,7 @@ col_left, col_right = st.columns([1, 2])
 with col_left:
     st.markdown(
         f"""
-        <div style='
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 24px;
-            margin-bottom: 16px;
-        '>
+        <div class='info-card'>
           <div style='color:#065f46; font-weight:700; font-size:0.85rem;
                       letter-spacing:1px; text-transform:uppercase; margin-bottom:12px;'>
             Parameter Analisis
@@ -203,13 +181,7 @@ with col_left:
 
     st.markdown(
         """
-        <div style='
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 16px;
-        '>
+        <div class='info-card'>
           <div style='color:#065f46; font-weight:700; font-size:0.85rem;
                       letter-spacing:1px; text-transform:uppercase; margin-bottom:10px;'>
             Tentang K-Means
@@ -240,11 +212,7 @@ with col_right:
 # 7. Section 5: Elbow and Silhouette
 # ---------------------------------------------------------------------------
 st.markdown("<div style='margin-top:12px;'></div>", unsafe_allow_html=True)
-st.markdown(
-    "<h3 style='color:#004532; font-size:1rem; font-weight:700; letter-spacing:0.04em; "
-    "text-transform:uppercase; margin-bottom:4px;'>Evaluasi Jumlah Klaster Optimal</h3>",
-    unsafe_allow_html=True,
-)
+st.markdown("<h3 class='section-heading' style='margin-bottom:4px;'>Evaluasi Jumlah Klaster Optimal</h3>", unsafe_allow_html=True)
 
 col_elbow, col_sil = st.columns(2)
 
@@ -266,11 +234,7 @@ else:
 # 8. Section 6: Cluster summary table + expanders
 # ---------------------------------------------------------------------------
 st.markdown("<div style='margin-top:12px;'></div>", unsafe_allow_html=True)
-st.markdown(
-    "<h3 style='color:#004532; font-size:1rem; font-weight:700; letter-spacing:0.04em; "
-    "text-transform:uppercase; margin-bottom:8px;'>Ringkasan Per Klaster</h3>",
-    unsafe_allow_html=True,
-)
+st.markdown("<h3 class='section-heading'>Ringkasan Per Klaster</h3>", unsafe_allow_html=True)
 
 if not df_clean.empty:
     # Build summary DataFrame
@@ -307,7 +271,7 @@ if not df_clean.empty:
 
     th = "padding:10px 14px; background:#f1f4f0; color:#3f4944; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.04em; font-weight:600; border-bottom:2px solid #e2e8f0;"
     html_table = f"""
-    <div style='background:#fff; border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; box-shadow:0px 4px 20px rgba(0,0,0,0.06);'>
+    <div class='table-wrapper'>
     <table style='width:100%; border-collapse:collapse; font-family:Plus Jakarta Sans,sans-serif; font-size:0.88rem;'>
       <thead>
         <tr>
@@ -347,16 +311,7 @@ if not df_clean.empty:
     # Additional context
     st.markdown(
         f"""
-        <div style='
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 16px 20px;
-            margin-top: 12px;
-            font-size: 0.85rem;
-            color: #6f7973;
-            line-height: 1.7;
-        '>
+        <div class='info-card' style='padding:16px 20px; margin-top:12px; font-size:0.85rem; line-height:1.7;'>
           <b style='color:#065f46;'>Catatan Metodologi:</b>
           Pengelompokan menggunakan <b style='color:#181c1a;'>K-Means</b> dengan
           <b style='color:#904d00;'>K={k}</b> klaster dan fitur yang telah dinormalisasi
@@ -382,17 +337,10 @@ else:
 # ---------------------------------------------------------------------------
 # 10. Footer
 # ---------------------------------------------------------------------------
-st.markdown("<div style='margin-top:32px;'></div>", unsafe_allow_html=True)
+st.markdown("<div class='spacer-32'></div>", unsafe_allow_html=True)
 st.markdown("""
-<div style='
-    border-top: 1px solid #e2e8f0;
-    padding-top: 16px;
-    text-align: center;
-    color: #6f7973;
-    font-size: 0.78rem;
-    line-height: 1.8;
-'>
-  <span style='color:#6f7973; font-weight:600;'>Sumber Data:</span>
+<div class='page-footer'>
+  <span style='font-weight:600;'>Sumber Data:</span>
   Badan Pusat Statistik (BPS) &nbsp;·&nbsp;
   Badan Pangan Nasional (NFA) &nbsp;·&nbsp;
   Panel Harga Pangan Kementerian Pertanian<br>

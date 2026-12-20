@@ -57,8 +57,8 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
     st.markdown("""
-    <div style='font-size:11px; color:#6f7973; line-height:1.6;'>
-    <b style='color:#6f7973;'>IF4061 Visualisasi Data</b><br>
+    <div style='font-size:11px; color:rgba(255,255,255,0.6); line-height:1.6;'>
+    <b style='color:rgba(255,255,255,0.6);'>IF4061 Visualisasi Data</b><br>
     Semester 2 2025/2026<br>
     Group 14<br><br>
     Sumber: BPS, Badan Pangan Nasional
@@ -121,35 +121,13 @@ stats = _get_landing_stats()
 # 6. Hero section
 # ---------------------------------------------------------------------------
 st.markdown(f"""
-<div style='
-    background: linear-gradient(135deg, #004532 0%, #065f46 100%);
-    border-radius: 12px;
-    padding: 40px 48px 32px 48px;
-    margin-bottom: 28px;
-    text-align: center;
-    box-shadow: 0px 4px 20px rgba(0, 69, 50, 0.2);
-'>
-  <h1 style='
-    color: #ffffff;
-    font-size: 2.2rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    margin: 0 0 8px 0;
-    text-transform: uppercase;
-  '>KETAHANAN PANGAN INDONESIA</h1>
-  <p style='
-    color: rgba(255,255,255,0.8);
-    font-size: 1rem;
-    margin: 0 0 6px 0;
-    font-weight: 400;
-  '>Dashboard Analitik Spasial-Temporal Distribusi Beras</p>
-  <p style='
-    color: rgba(255,255,255,0.55);
-    font-size: 0.82rem;
-    margin: 0;
-    letter-spacing: 0.04em;
-  '>Data {stats['year_range']} &nbsp;·&nbsp; {stats['n_provinces']} Provinsi &nbsp;·&nbsp;
-     IF4061 Visualisasi Data, Group 14</p>
+<div class='hero-section'>
+  <h1>KETAHANAN PANGAN INDONESIA</h1>
+  <p>Dashboard Analitik Spasial-Temporal Distribusi Beras</p>
+  <p style='font-size:0.82rem; letter-spacing:0.04em;'>
+    Data {stats['year_range']} &nbsp;·&nbsp; {stats['n_provinces']} Provinsi &nbsp;·&nbsp;
+    IF4061 Visualisasi Data, Group 14
+  </p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -188,28 +166,18 @@ with kpi4:
         help="Rata-rata Indeks Ketahanan Pangan seluruh provinsi",
     )
 
-st.markdown("<div style='margin-bottom:24px;'></div>", unsafe_allow_html=True)
+st.markdown("<div class='spacer-24'></div>", unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------
 # 8. Narrative cards
 # ---------------------------------------------------------------------------
-st.markdown(
-    "<h3 style='color:#004532; font-size:1rem; font-weight:700; letter-spacing:0.04em; "
-    "text-transform:uppercase; margin-bottom:12px;'>Temuan Utama</h3>",
-    unsafe_allow_html=True,
-)
+st.markdown("<h3 class='section-heading'>Temuan Utama</h3>", unsafe_allow_html=True)
 
 card1, card2, card3 = st.columns(3)
 
 with card1:
     st.markdown(f"""
-    <div style='
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 10px;
-        padding: 20px;
-        height: 170px;
-    '>
+    <div class='narrative-card'>
       <div style='display:flex; align-items:center; gap:7px; margin-bottom:10px;'>
         <span style='width:7px;height:7px;border-radius:50%;background:#065f46;flex-shrink:0;display:inline-block;'></span>
         <span style='color:#065f46; font-weight:700; font-size:0.82rem; letter-spacing:0.6px;'>PRODUKSI BERAS NASIONAL</span>
@@ -226,13 +194,7 @@ with card1:
 
 with card2:
     st.markdown(f"""
-    <div style='
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 10px;
-        padding: 20px;
-        height: 170px;
-    '>
+    <div class='narrative-card'>
       <div style='display:flex; align-items:center; gap:7px; margin-bottom:10px;'>
         <span style='width:7px;height:7px;border-radius:50%;background:#be123c;flex-shrink:0;display:inline-block;'></span>
         <span style='color:#be123c; font-weight:700; font-size:0.82rem; letter-spacing:0.6px;'>ZONA KRITIS PANGAN</span>
@@ -249,13 +211,7 @@ with card2:
 
 with card3:
     st.markdown(f"""
-    <div style='
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 10px;
-        padding: 20px;
-        height: 170px;
-    '>
+    <div class='narrative-card'>
       <div style='display:flex; align-items:center; gap:7px; margin-bottom:10px;'>
         <span style='width:7px;height:7px;border-radius:50%;background:#904d00;flex-shrink:0;display:inline-block;'></span>
         <span style='color:#904d00; font-weight:700; font-size:0.82rem; letter-spacing:0.6px;'>GAP HARGA BARAT–TIMUR</span>
@@ -271,16 +227,12 @@ with card3:
     </div>
     """, unsafe_allow_html=True)
 
-st.markdown("<div style='margin-bottom:28px;'></div>", unsafe_allow_html=True)
+st.markdown("<div class='spacer-28'></div>", unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------
 # 9. Navigation cards, 6 pages
 # ---------------------------------------------------------------------------
-st.markdown(
-    "<h3 style='color:#004532; font-size:1rem; font-weight:700; letter-spacing:0.04em; "
-    "text-transform:uppercase; margin-bottom:12px;'>Jelajahi Dashboard</h3>",
-    unsafe_allow_html=True,
-)
+st.markdown("<h3 class='section-heading'>Jelajahi Dashboard</h3>", unsafe_allow_html=True)
 
 NAV_PAGES = [
     {
@@ -338,19 +290,7 @@ for col, page in zip(nav_cols, NAV_PAGES):
         )
         st.markdown(f"""
         <a href="{page['href']}" target="_self" style="text-decoration:none;">
-          <div style='
-              background: #ffffff;
-              border: 1px solid #e2e8f0;
-              border-radius: 10px;
-              padding: 18px 12px;
-              text-align: center;
-              cursor: pointer;
-              height: 150px;
-              display: flex;
-              flex-direction: column;
-              align-items: center;
-              justify-content: flex-start;
-          '>
+          <div class='nav-card'>
             {icon_html}
             <div style='color:{page['color']}; font-weight:700; font-size:0.78rem;
                         margin-bottom:6px; line-height:1.2;'>{page['title']}</div>
@@ -361,21 +301,14 @@ for col, page in zip(nav_cols, NAV_PAGES):
         </a>
         """, unsafe_allow_html=True)
 
-st.markdown("<div style='margin-bottom:28px;'></div>", unsafe_allow_html=True)
+st.markdown("<div class='spacer-28'></div>", unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------
 # 10. Footer
 # ---------------------------------------------------------------------------
 st.markdown("""
-<div style='
-    border-top: 1px solid #e2e8f0;
-    padding-top: 16px;
-    text-align: center;
-    color: #6f7973;
-    font-size: 0.78rem;
-    line-height: 1.8;
-'>
-  <span style='color:#6f7973; font-weight:600;'>Sumber Data:</span>
+<div class='page-footer'>
+  <span style='font-weight:600;'>Sumber Data:</span>
   Badan Pusat Statistik (BPS) &nbsp;·&nbsp;
   Badan Pangan Nasional (NFA) &nbsp;·&nbsp;
   Panel Harga Pangan Kementerian Pertanian<br>

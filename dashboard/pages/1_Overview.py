@@ -65,8 +65,8 @@ with st.sidebar:
 
     st.markdown("<hr style='border-color:rgba(255,255,255,0.15); margin:12px 0;'>", unsafe_allow_html=True)
     st.markdown("""
-    <div style='font-size:11px; color:#6f7973; line-height:1.6;'>
-    <b style='color:#6f7973;'>IF4061 Visualisasi Data</b><br>
+    <div style='font-size:11px; color:rgba(255,255,255,0.6); line-height:1.6;'>
+    <b style='color:rgba(255,255,255,0.6);'>IF4061 Visualisasi Data</b><br>
     Semester 2 2025/2026<br>
     Group 14<br><br>
     Sumber: BPS, Badan Pangan Nasional
@@ -169,7 +169,7 @@ with kpi5:
         help=f"Nilai IKP terendah dan provinsinya: {prov_min}",
     )
 
-st.markdown("<div style='margin-bottom:16px;'></div>", unsafe_allow_html=True)
+st.markdown("<div class='spacer-16'></div>", unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------
 # 8. Section 4: Choropleth map (full width)
@@ -183,8 +183,7 @@ else:
     df_filtered = df_year.copy()
 
 st.markdown(
-    f"<h3 style='color:#004532; font-size:1rem; font-weight:700; letter-spacing:0.04em; "
-    f"text-transform:uppercase; margin-bottom:8px;'>"
+    f"<h3 class='section-heading'>"
     f"Peta IKP, {selected_year}"
     f"{' · ' + selected_island if selected_island != 'Semua' else ''}"
     f"</h3>",
@@ -202,16 +201,12 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.markdown("<div style='margin-bottom:16px;'></div>", unsafe_allow_html=True)
+st.markdown("<div class='spacer-16'></div>", unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------
 # 9. Section 5: Two-column bar charts
 # ---------------------------------------------------------------------------
-st.markdown(
-    "<h3 style='color:#004532; font-size:1rem; font-weight:700; letter-spacing:0.04em; "
-    "text-transform:uppercase; margin-bottom:8px;'>Peringkat Provinsi</h3>",
-    unsafe_allow_html=True,
-)
+st.markdown("<h3 class='section-heading'>Peringkat Provinsi</h3>", unsafe_allow_html=True)
 
 bar_col1, bar_col2 = st.columns(2)
 
@@ -223,17 +218,13 @@ with bar_col2:
     fig_bot = make_bar_top_bottom(df_year, top=False, n=10)
     st.plotly_chart(fig_bot, width="stretch", height=420)
 
-st.markdown("<div style='margin-bottom:16px;'></div>", unsafe_allow_html=True)
+st.markdown("<div class='spacer-16'></div>", unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------
 # 10. Footer
 # ---------------------------------------------------------------------------
-st.markdown("<div style='margin-bottom:16px;'></div>", unsafe_allow_html=True)
-st.markdown(
-    "<h3 style='color:#004532; font-size:1rem; font-weight:700; letter-spacing:0.04em; "
-    "text-transform:uppercase; margin-bottom:8px;'>Gap IKP dari Rata-rata Nasional</h3>",
-    unsafe_allow_html=True,
-)
+st.markdown("<div class='spacer-16'></div>", unsafe_allow_html=True)
+st.markdown("<h3 class='section-heading'>Gap IKP dari Rata-rata Nasional</h3>", unsafe_allow_html=True)
 st.markdown(
     "<p style='color:#3f4944; font-size:0.86rem; margin-top:-4px;'>"
     "Gap dihitung sebagai selisih antara rata-rata IKP nasional dan nilai IKP provinsi. "
@@ -244,17 +235,10 @@ st.markdown(
 fig_gap = make_gap_ikp_chart(df_year)
 st.plotly_chart(fig_gap, width="stretch", height=420)
 
-st.markdown("<div style='margin-bottom:24px;'></div>", unsafe_allow_html=True)
+st.markdown("<div class='spacer-24'></div>", unsafe_allow_html=True)
 st.markdown("""
-<div style='
-    border-top: 1px solid #e2e8f0;
-    padding-top: 16px;
-    text-align: center;
-    color: #6f7973;
-    font-size: 0.78rem;
-    line-height: 1.8;
-'>
-  <span style='color:#6f7973; font-weight:600;'>Sumber Data:</span>
+<div class='page-footer'>
+  <span style='font-weight:600;'>Sumber Data:</span>
   Badan Pusat Statistik (BPS) &nbsp;·&nbsp;
   Badan Pangan Nasional (NFA) &nbsp;·&nbsp;
   Panel Harga Pangan Kementerian Pertanian<br>

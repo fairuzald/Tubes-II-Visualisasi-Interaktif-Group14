@@ -126,8 +126,8 @@ with st.sidebar:
 
     st.markdown("<hr style='border-color:rgba(255,255,255,0.15); margin:12px 0;'>", unsafe_allow_html=True)
     st.markdown("""
-    <div style='font-size:11px; color:#6f7973; line-height:1.6;'>
-    <b style='color:#6f7973;'>IF4061 Visualisasi Data</b><br>
+    <div style='font-size:11px; color:rgba(255,255,255,0.6); line-height:1.6;'>
+    <b style='color:rgba(255,255,255,0.6);'>IF4061 Visualisasi Data</b><br>
     Semester 2 2025/2026<br>
     Group 14<br><br>
     Sumber: BPS, Badan Pangan Nasional
@@ -145,7 +145,7 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-st.markdown("<div style='margin-bottom:16px;'></div>", unsafe_allow_html=True)
+st.markdown("<div class='spacer-16'></div>", unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------
 # 7. Section 4: Run ARIMA and show chart
@@ -239,7 +239,7 @@ elif df_hist is not None and not df_hist.empty:
 else:
     st.error(f"Tidak ada data historis untuk provinsi {selected_prov}.")
 
-st.markdown("<div style='margin-bottom:8px;'></div>", unsafe_allow_html=True)
+st.markdown("<div class='spacer-8'></div>", unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------
 # 8. Section 5: Metrics row (4 columns)
@@ -275,7 +275,7 @@ with col4:
     if aic:
         st.metric("AIC", f"{aic:.1f}")
 
-st.markdown("<div style='margin-bottom:16px;'></div>", unsafe_allow_html=True)
+st.markdown("<div class='spacer-16'></div>", unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------
 # 9. Section 7: Model interpretation note
@@ -293,17 +293,10 @@ sebesar {abs(delta_pct):.1f}% hingga akhir 2027.
 # ---------------------------------------------------------------------------
 # 11. Footer
 # ---------------------------------------------------------------------------
-st.markdown("<div style='margin-bottom:24px;'></div>", unsafe_allow_html=True)
+st.markdown("<div class='spacer-24'></div>", unsafe_allow_html=True)
 st.markdown("""
-<div style='
-    border-top: 1px solid #e2e8f0;
-    padding-top: 16px;
-    text-align: center;
-    color: #6f7973;
-    font-size: 0.78rem;
-    line-height: 1.8;
-'>
-  <span style='color:#6f7973; font-weight:600;'>Sumber Data:</span>
+<div class='page-footer'>
+  <span style='font-weight:600;'>Sumber Data:</span>
   Badan Pusat Statistik (BPS) &nbsp;·&nbsp;
   Badan Pangan Nasional (NFA) &nbsp;·&nbsp;
   Panel Harga Pangan Kementerian Pertanian<br>
